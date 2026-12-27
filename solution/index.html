@@ -1,0 +1,47 @@
+<!doctype html>
+<html lang="zh-CN">
+<head>
+  <meta charset="utf-8">
+  <meta name="viewport" content="width=device-width,initial-scale=1">
+  <title>风旗 · 2D 布料物理仿真实验台</title>
+  <link rel="stylesheet" href="style.css">
+</head>
+<body>
+  <header>
+    <h1>风旗 <small>2D Cloth Lab · Verlet + PBD · 固定步长 1/60s</small></h1>
+    <div class="hud">
+      <span>场景 <b id="hud-scenario">—</b></span>
+      <span>步数 <b id="hud-step">0</b></span>
+      <span>质点 <b id="hud-particles">0</b></span>
+      <span>断裂约束 <b id="hud-broken">0</b></span>
+      <span>平均约束误差 <b id="hud-error">0 px</b></span>
+    </div>
+  </header>
+  <main>
+    <section class="stage-wrap">
+      <canvas id="stage" width="920" height="600" aria-label="布料仿真画布"></canvas>
+      <div class="transport">
+        <button id="btn-pause">暂停</button>
+        <button id="btn-step">单步</button>
+        <button id="btn-reset">重置</button>
+        <span class="hint">鼠标按住任意质点可拖拽拉伸；黄色为钉住点。</span>
+      </div>
+    </section>
+    <aside>
+      <h2>场景（5 个可复现初始状态）</h2>
+      <div class="row" id="scenario-buttons"></div>
+      <h2>参数面板</h2>
+      <label>重力 <input id="rng-gravity" type="range" min="0" max="1" step="0.01" value="0.35"><b id="val-gravity">0.35</b></label>
+      <label>阻尼 <input id="rng-damping" type="range" min="0.90" max="0.999" step="0.001" value="0.985"><b id="val-damping">0.985</b></label>
+      <label>刚度迭代 <input id="rng-iter" type="range" min="1" max="12" step="1" value="8"><b id="val-iter">8</b></label>
+      <label>风力 <input id="rng-wind" type="range" min="0" max="1.5" step="0.01" value="0"><b id="val-wind">0.00</b></label>
+      <label>撕裂系数 <input id="rng-tear" type="range" min="1.2" max="8" step="0.05" value="4"><b id="val-tear">4.00</b></label>
+      <pre id="verify-result" hidden></pre>
+      <p class="hint">验收：地址栏加 <code>?verify=1</code>，运行 5 个场景并输出能量漂移、约束误差、轨迹哈希与 NaN 计数。</p>
+    </aside>
+  </main>
+  <footer>原创 MIT 代码 / CC0-1.0 参数与文档 · <a href="../README.md">题包说明</a></footer>
+  <script src="cloth.js"></script>
+  <script src="app.js"></script>
+</body>
+</html>

@@ -1,0 +1,87 @@
+{
+  "dt_ms": 16.6667,
+  "solver": "Verlet integration + Gauss-Seidel distance constraint projection (PBD), fixed dt = 1/60 s",
+  "scenarios": [
+    {
+      "id": "flag_static",
+      "name": "悬挂旗帜静止",
+      "cols": 20,
+      "rows": 12,
+      "spacing": 18,
+      "gravity": 0.35,
+      "damping": 0.985,
+      "iterations": 8,
+      "wind": 0.0,
+      "tearFactor": 4.0,
+      "steps": 600,
+      "seed": 20261227,
+      "drag": null
+    },
+    {
+      "id": "flag_sidewind",
+      "name": "侧风摆动",
+      "cols": 20,
+      "rows": 12,
+      "spacing": 18,
+      "gravity": 0.3,
+      "damping": 0.975,
+      "iterations": 8,
+      "wind": 0.09,
+      "tearFactor": 4.0,
+      "steps": 600,
+      "seed": 20261227,
+      "drag": null
+    },
+    {
+      "id": "curtain_drape",
+      "name": "窗帘垂坠",
+      "cols": 24,
+      "rows": 14,
+      "spacing": 16,
+      "gravity": 0.45,
+      "damping": 0.97,
+      "iterations": 6,
+      "wind": 0.02,
+      "tearFactor": 4.0,
+      "steps": 600,
+      "seed": 20261227,
+      "drag": null
+    },
+    {
+      "id": "drag_stretch",
+      "name": "拖拽拉伸",
+      "cols": 16,
+      "rows": 10,
+      "spacing": 18,
+      "gravity": 0.2,
+      "damping": 0.95,
+      "iterations": 6,
+      "wind": 0.0,
+      "tearFactor": 8.0,
+      "steps": 600,
+      "seed": 20261227,
+      "drag": {
+        "col": 15,
+        "row": 9,
+        "dx": 110,
+        "dy": 16,
+        "startStep": 120
+      }
+    },
+    {
+      "id": "tear_rip",
+      "name": "撕裂",
+      "cols": 18,
+      "rows": 12,
+      "spacing": 16,
+      "gravity": 0.5,
+      "damping": 0.96,
+      "iterations": 4,
+      "wind": 1.0,
+      "tearFactor": 1.35,
+      "steps": 600,
+      "seed": 20261227,
+      "drag": null
+    }
+  ]
+}
